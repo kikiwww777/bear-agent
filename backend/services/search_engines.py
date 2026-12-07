@@ -15,6 +15,7 @@ from datetime import datetime
 from pathlib import Path
 
 from backend.models import SearchResult, SearchRequest
+from backend.utils.path_permissions import get_permission
 
 logger = logging.getLogger(__name__)
 
@@ -63,7 +64,8 @@ def build_query(req: SearchRequest) -> ParsedSearch:
     parsed = ParsedSearch()
 
     if req.search_path:
-        parsed.search_path = req.search_path.replace("/", "\\")
+        parsed.search_path = (req.search_path if os.name != "nt" and req.search_path.startswith("/")
+                              else req.search_path.replace("/", "\\"))
 
     if req.extension:
         if isinstance(req.extension, list):
@@ -260,7 +262,11 @@ class WalkEngine(SearchEngine):
         depth_limited = False
         try:
             for root, dirs, files in os.walk(search_path):
-                dirs[:] = [d for d in dirs if d.lower() not in self.SKIP_DIRS]
+                if get_permission(root) == "BLOCKED":
+                    dirs.clear()
+                    continue
+                dirs[:] = [d for d in dirs if d.lower() not in self.SKIP_DIRS
+                           and get_permission(str(Path(root) / d)) != "BLOCKED"]
 
                 if max_depth is not None:
                     depth = root[len(search_path):].count(os.sep)
@@ -276,6 +282,8 @@ class WalkEngine(SearchEngine):
                         continue
 
                     full_path = Path(root) / filename
+                    if get_permission(str(full_path)) == "BLOCKED":
+                        continue
                     try:
                         stat = full_path.stat()
                         if not _match_size(stat.st_size, parsed.min_size, parsed.max_size):

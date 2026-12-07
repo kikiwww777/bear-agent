@@ -11,6 +11,7 @@
 缓存由 ResultCache 统一管理，不再使用脆弱的模块级全局变量。
 """
 import hashlib
+import ntpath
 import logging
 from pathlib import Path
 
@@ -22,6 +23,7 @@ from backend.models import (
 )
 from backend.services.search_engines import FallbackSearcher, build_query
 from backend.utils.result_cache import get_result_cache, PREVIEW_SIZE
+from backend.utils.path_permissions import get_permission
 
 logger = logging.getLogger(__name__)
 
@@ -120,12 +122,12 @@ def _should_skip(file_path: str) -> bool:
             return True
 
     # 文件名黑名单
-    name = Path(file_path).name.lower()
+    name = ntpath.basename(file_path).lower()
     if name in _SKIP_FILENAMES:
         return True
 
     # 扩展名黑名单
-    ext = Path(file_path).suffix.lower().lstrip(".")
+    ext = ntpath.splitext(name)[1].lower().lstrip(".")
     if ext in _SKIP_EXTENSIONS:
         return True
 
@@ -147,7 +149,7 @@ def _group_by_size(results: list[SearchResult]) -> dict[int, list[SearchResult]]
     groups: dict[int, list[SearchResult]] = {}
     skipped = 0
     for r in results:
-        if _should_skip(r.full_path):
+        if _should_skip(r.full_path) or get_permission(r.full_path) == "BLOCKED":
             skipped += 1
             continue
         groups.setdefault(r.size, []).append(r)
@@ -315,6 +317,8 @@ def find_duplicates(
 
     # 第一轮：通过降级链拿文件列表，按大小归组
     results = _searcher.search(parsed, max_results=request.max_results)
+    from backend.runtime.protection import is_protected
+    results = [item for item in results if not is_protected(item.full_path)]
     size_groups = _group_by_size(results)
 
     logger.info("第一轮完成: 共 %d 个候选组（大小相同的文件组）", len(size_groups))

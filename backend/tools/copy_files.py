@@ -12,6 +12,7 @@ from langchain_core.tools import tool
 from backend.models import FileOperationResult, FileOperationItem
 from backend.utils.result_cache import get_result_cache, extract_files_from_results
 from backend.utils.format import format_size
+from backend.runtime.effects import file_change, reject_unprotected_overwrite, ensure_directory, fingerprint
 
 logger = logging.getLogger(__name__)
 
@@ -89,7 +90,7 @@ def copy_files(
 
     # 2. 创建目标目录
     target = Path(target_dir)
-    target.mkdir(parents=True, exist_ok=True)
+    ensure_directory(target)
     logger.info("目标目录: %s", target_dir)
 
     # 3. 复制文件
@@ -102,6 +103,7 @@ def copy_files(
     for result in results:
         source = Path(result.full_path)
         dest = target / result.name
+        overwrite_expected = None
 
         # 冲突处理
         if dest.exists():
@@ -120,10 +122,16 @@ def copy_files(
                 ))
                 logger.warning("文件已存在（报错）: %s", dest)
                 continue
+            else:
+                overwrite_expected = fingerprint(dest, content=True)
             # on_conflict == "overwrite": 静默覆盖（shutil.copy2 默认行为）
 
         try:
-            shutil.copy2(source, dest)
+            if source.resolve() == dest.resolve():
+                raise OSError('SOURCE_EQUALS_TARGET')
+            if overwrite_expected is not None:
+                reject_unprotected_overwrite(dest, overwrite_expected)
+            file_change('copy', source, dest, lambda: shutil.copy2(source, dest))
             success_count += 1
             total_size += result.size
             logger.debug("复制成功: %s -> %s", source, dest)

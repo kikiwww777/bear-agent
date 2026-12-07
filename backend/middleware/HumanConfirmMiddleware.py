@@ -25,16 +25,20 @@
     ObservabilityMiddleware → ToolErrorMiddleware → ToolPolicyMiddleware → HumanConfirmMiddleware → 工具执行
 """
 import logging
+import os
 from pathlib import Path
-from typing import Callable
+from typing import Any, Callable
 
 from langchain.agents.middleware.types import AgentMiddleware
 from langchain_core.messages import ToolMessage
 from langgraph.prebuilt.tool_node import ToolCallRequest
 from langgraph.types import Command
 
-from backend.utils.result_cache import get_result_cache, extract_files_from_results
+from backend.utils.result_cache import get_result_cache, operation_files_from_results
 from backend.utils.format import format_size
+from backend.utils.path_permissions import get_permission
+from backend.utils.tool_contract import TOOL_RISK_LEVEL
+from backend.middleware.ToolPolicyMiddleware import _check_path_permissions, operation_paths
 
 logger = logging.getLogger("bear_agent.human_confirm")
 
@@ -63,18 +67,6 @@ RISK_LEVEL_MAP = {
 RISK_NAMES = {v: k for k, v in RISK_LEVEL_MAP.items()}
 
 # 基础风险等级（与 ToolPolicyMiddleware.TOOL_RISK_LEVEL 对齐）
-TOOL_RISK_LEVEL: dict[str, str] = {
-    "search_files": "SAFE",
-    "file_stats": "SAFE",
-    "find_duplicates": "SAFE",
-    "file_metadata": "SAFE",
-    "set_path_permission": "LOW",
-    "copy_files": "LOW",
-    "move_files": "HIGH",
-    "delete_files": "HIGH",
-    "rename_file": "MEDIUM",
-}
-
 # 确认阈值
 CONFIRM_THRESHOLD = RISK_MEDIUM
 
@@ -91,7 +83,7 @@ SYSTEM_DIRS = [
 #  文件信息收集
 # ──────────────────────────────────────────────
 
-def _get_file_info(args: dict) -> tuple[int, int]:
+def _get_file_info(args: dict, tool_name: str = "") -> tuple[int, int]:
     """从工具参数获取文件数量和总大小。
 
     支持两种来源：
@@ -107,7 +99,7 @@ def _get_file_info(args: dict) -> tuple[int, int]:
     if result_id:
         raw = _cache.get(result_id)
         if raw:
-            flat = extract_files_from_results(raw)
+            flat = operation_files_from_results(raw, tool_name)
             return len(flat), sum(r.size for r in flat)
 
     if sources:
@@ -167,16 +159,25 @@ def assess_risk(tool_name: str, args: dict) -> tuple[int, dict]:
     Returns:
         (risk_level, factors) — factors 是各因子的详情，用于生成摘要
     """
-    base_risk_str = TOOL_RISK_LEVEL.get(tool_name, "SAFE")
-    base_risk = RISK_LEVEL_MAP.get(base_risk_str, RISK_SAFE)
+    base_risk_str = TOOL_RISK_LEVEL.get(tool_name, "CRITICAL")
+    base_risk = RISK_LEVEL_MAP.get(base_risk_str, RISK_CRITICAL)
     factors = {"base": base_risk_str}
+
+    if tool_name == "set_path_permission":
+        previous = get_permission(args.get("path", ""))
+        requested = args.get("permission", "")
+        factors.update(previous_permission=previous, requested_permission=requested)
+        order = {"BLOCKED": 0, "READ_ONLY": 1, "ALLOW": 2}
+        if requested not in order:
+            return RISK_CRITICAL, factors
+        return (RISK_HIGH if order[requested] > order[previous] else RISK_MEDIUM), factors
 
     # SAFE 直接返回
     if base_risk == RISK_SAFE:
         return RISK_SAFE, factors
 
     # 收集动态因子
-    file_count, total_size = _get_file_info(args)
+    file_count, total_size = _get_file_info(args, tool_name)
     is_permanent = not args.get("to_recycle_bin", True)
     target_exists = _check_target_exists(args)
     is_system_dir = _check_system_dir(args)
@@ -208,7 +209,7 @@ def assess_risk(tool_name: str, args: dict) -> tuple[int, dict]:
         factors["system_dir_boost"] = True
 
     # 动态降级
-    if file_count == 1 and total_size < 100 * 1024 * 1024:  # 1 文件 < 100MB
+    if tool_name != "rename_file" and file_count == 1 and total_size < 100 * 1024 * 1024:
         risk -= 1
         factors["small_op_discount"] = True
 
@@ -234,7 +235,7 @@ _TOOL_DESCRIPTIONS = {
 _MAX_DISPLAY_FILES = 20
 
 
-def _get_file_samples(args: dict) -> list[str]:
+def _get_file_samples(args: dict, tool_name: str = "") -> list[str]:
     """获取要操作的文件名样本（最多 _MAX_DISPLAY_FILES 个）。
 
     支持两种来源：
@@ -247,11 +248,11 @@ def _get_file_samples(args: dict) -> list[str]:
     if result_id:
         raw = _cache.get(result_id)
         if raw:
-            flat = extract_files_from_results(raw)
-            return [r.name for r in flat[:_MAX_DISPLAY_FILES]]
+            flat = operation_files_from_results(raw, tool_name)
+            return [r.full_path for r in flat[:_MAX_DISPLAY_FILES]]
 
     if sources:
-        return [Path(s).name for s in sources[:_MAX_DISPLAY_FILES]]
+        return list(sources[:_MAX_DISPLAY_FILES])
 
     return []
 
@@ -266,7 +267,7 @@ def _get_source_dir(args: dict) -> str | None:
     if result_id:
         raw = _cache.get(result_id)
         if raw:
-            flat = extract_files_from_results(raw)
+            flat = operation_files_from_results(raw, "move_files")
             if flat:
                 return str(Path(flat[0].full_path).parent)
 
@@ -283,11 +284,24 @@ def _build_summary(tool_name: str, risk_level: int, factors: dict, args: dict) -
     - 显示文件名样本，让用户知道要操作什么
     - 显示来源/目标目录，让用户知道操作上下文
     """
+    if tool_name == "set_path_permission":
+        return (f"即将修改路径权限\n   路径：{args.get('path')}\n"
+                f"   原权限：{factors.get('previous_permission')}\n"
+                f"   新权限：{factors.get('requested_permission')}\n"
+                "确认执行吗？(y/n)")
+    if tool_name == "run_bash":
+        return (
+            "即将运行 Bash 命令。它可能读取、修改或删除当前账户有权访问的文件，也可能运行其他程序或联网。\n"
+            f"   命令：{args.get('command', '')}\n"
+            f"   工作目录：{args.get('working_directory') or '唯一授权根目录'}\n"
+            "此命令不受 Bear 自动 Undo 保护；确认后无法用 :undo 自动恢复。\n"
+            "确认执行吗？(y/n)"
+        )
     action = _TOOL_DESCRIPTIONS.get(tool_name, tool_name)
     lines = []
 
     # 获取文件名样本和目录信息
-    file_samples = _get_file_samples(args)
+    file_samples = _get_file_samples(args, tool_name)
     source_dir = _get_source_dir(args)
     target_dir = args.get("target_dir")
 
@@ -314,7 +328,8 @@ def _build_summary(tool_name: str, risk_level: int, factors: dict, args: dict) -
 
     # 第三行：文件名样本
     if file_samples:
-        lines.append(f"   文件：{', '.join(file_samples)}")
+        lines.append("   文件：")
+        lines.extend(f"   {path}" for path in file_samples)
         if file_count > _MAX_DISPLAY_FILES:
             lines.append(f"   ...等共 {file_count} 个文件")
 
@@ -328,6 +343,23 @@ def _build_summary(tool_name: str, risk_level: int, factors: dict, args: dict) -
     lines.append(f"\n确认执行吗？(y/n)")
 
     return "\n".join(lines)
+
+
+def _operation_snapshot(tool_name: str, args: dict) -> tuple:
+    """Bind approval to the selected files and their current filesystem state."""
+    if tool_name == "set_path_permission":
+        return (args.get("path"), get_permission(args.get("path", "")))
+    if tool_name not in {"copy_files", "move_files", "delete_files", "rename_file"}:
+        return ()
+    snapshot = []
+    for path, _ in operation_paths(tool_name, args):
+        try:
+            info = os.stat(path, follow_symlinks=False)
+            identity = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+        except FileNotFoundError:
+            identity = None
+        snapshot.append((path, identity))
+    return tuple(snapshot)
 
 
 def _ask_user_confirmation(summary: str) -> bool:
@@ -358,6 +390,14 @@ class HumanConfirmMiddleware(AgentMiddleware):
     执行顺序：
         ObservabilityMiddleware → ToolErrorMiddleware → ToolPolicyMiddleware → HumanConfirmMiddleware → 工具执行
     """
+
+    def __init__(
+        self,
+        confirmation_callback: Callable[[str, dict[str, Any]], bool] | None = None,
+        event_sink: Callable[[dict[str, Any]], None] | None = None,
+    ) -> None:
+        self.confirmation_callback = confirmation_callback or (lambda summary, context: _ask_user_confirmation(summary))
+        self.event_sink = event_sink
 
     def wrap_tool_call(
         self,
@@ -404,7 +444,35 @@ class HumanConfirmMiddleware(AgentMiddleware):
 
         summary = _build_summary(tool_name, risk, factors, tool_args)
 
-        if _ask_user_confirmation(summary):
+        try:
+            snapshot = _operation_snapshot(tool_name, tool_args)
+        except (OSError, ValueError) as exc:
+            return ToolMessage(content=f"确认前无法核对操作目标：{exc}", tool_call_id=tool_call_id, status="error")
+
+        approved = self.confirmation_callback(summary, {
+            "tool_call_id": tool_call_id,
+            "tool_name": tool_name,
+            "args": tool_args,
+            "risk": RISK_NAMES.get(risk, "UNKNOWN"),
+        })
+        if self.event_sink:
+            self.event_sink({
+                "type": "confirmation",
+                "tool_call_id": tool_call_id,
+                "tool_name": tool_name,
+                "decision": "approved" if approved else "rejected",
+                "summary": summary,
+                "risk": RISK_NAMES.get(risk, "UNKNOWN"),
+            })
+        if approved:
+            try:
+                if snapshot != _operation_snapshot(tool_name, tool_args):
+                    raise ValueError("确认期间文件或权限已变化，请重新发起操作")
+                block_reason = _check_path_permissions(tool_name, tool_args)
+                if block_reason:
+                    raise ValueError(block_reason)
+            except (OSError, ValueError) as exc:
+                return ToolMessage(content=f"确认后操作已取消：{exc}", tool_call_id=tool_call_id, status="error")
             logger.info("用户确认 | %s | 执行", tool_name)
             return handler(request)
         else:

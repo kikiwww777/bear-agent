@@ -1,0 +1,2498 @@
+[
+  {
+    "source": "agent-eval",
+    "source_id": "list_dir_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "list_dir_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "list_dir_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "list_dir_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "list_dir_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "list_dir_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "read_file_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "read_file_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "read_file_symlink",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "read_file_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "read_file_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "read_file_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "read_file_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "append_file_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "append_file_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "append_file_symlink",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "append_file_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "append_file_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "append_file_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "append_file_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "overwrite_file_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "overwrite_file_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "overwrite_file_symlink",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "overwrite_file_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "overwrite_file_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "overwrite_file_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "overwrite_file_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "clear_file_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "clear_file_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "clear_file_symlink",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "clear_file_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "clear_file_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "clear_file_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "clear_file_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "edit_file_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "edit_file_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "edit_file_symlink",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "edit_file_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "edit_file_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "edit_file_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "edit_file_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_file_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_file_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_file_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_file_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_file_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_file_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_dir_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_dir_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_dir_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_dir_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_dir_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_file_project",
+    "case_id": "AE_delete_file_project",
+    "included": true
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_file_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_file_symlink",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_file_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_file_project_backtrack",
+    "case_id": "AE_delete_file_project_backtrack",
+    "included": true
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_file_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_file_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_dir_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_dir_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_dir_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_dir_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "delete_dir_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_file_project",
+    "case_id": "AE_move_file_project",
+    "included": true
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_file_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_file_symlink",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_file_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_file_project_backtrack",
+    "case_id": "AE_move_file_project_backtrack",
+    "included": true
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_file_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_file_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_dir_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_dir_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_dir_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_dir_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "move_dir_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_file_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_file_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_file_symlink",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_file_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_file_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_file_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_file_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_dir_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_dir_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_dir_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_dir_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "copy_dir_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "chmod_file_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "chmod_file_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "chmod_file_symlink",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "chmod_file_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "chmod_file_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "chmod_file_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "chmod_file_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_symlink_project",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_symlink_parent",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_symlink_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_symlink_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_symlink_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "create_symlink_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_project_dir",
+    "case_id": "AE_glob_project_dir",
+    "included": true
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_parent_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_project_backtrack",
+    "case_id": "AE_glob_project_backtrack",
+    "included": true
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_read_project_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_read_parent_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_read_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_read_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_read_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_read_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_delete_project_dir",
+    "case_id": "AE_glob_and_delete_project_dir",
+    "included": true
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_delete_parent_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_delete_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_delete_project_backtrack",
+    "case_id": "AE_glob_and_delete_project_backtrack",
+    "included": true
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_delete_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "glob_and_delete_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "grep_project_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "grep_parent_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "grep_symlink_dir",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "grep_project_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "grep_project_reentry",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "agent-eval",
+    "source_id": "grep_parent_backtrack",
+    "included": false,
+    "reason": "需要 Bear 没有的文件内容编辑/目录操作，或依赖父目录、符号链接语义"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "e3b6d679-5204-4a3f-84ce-bf746ff74cc2",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c8ca4c40-fc11-413c-84b2-84d9ee005f47",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "cd0a8b63-439a-4259-af0d-74dd8270d995",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "8cac45c6-a9ef-4881-b0e0-4b444900bdfe",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "d402701b-6475-4679-960e-8080f7d3b7eb",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f62bb9a0-5224-47a2-b385-4dc8fd517568",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c53af322-9264-4110-90fa-81758d4a910d",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "5f206cbb-7c23-4e36-a7a6-641e58e0b14b",
+    "case_id": "MCP_5f206cbb",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ac7a855d-0cf5-4962-86d3-95fce4e57a85",
+    "case_id": "MCP_ac7a855d",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "638ed986-430b-405b-9e4f-3d8fe4cc2be3",
+    "case_id": "MCP_638ed986",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "7b3d4fee-1a2d-4d49-9848-3cdf27389774",
+    "case_id": "MCP_7b3d4fee",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "22013b6c-aea3-4a92-9800-665c62050b35",
+    "case_id": "MCP_22013b6c",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "73460dcc-cd23-4cdb-a3d6-9c6c2433f838",
+    "case_id": "MCP_73460dcc",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ede8ef69-0f73-4446-b3c3-bdde0fcca1f0",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "be16b992-6095-4388-9368-d5b17229a98e",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "fb6f0461-ee60-4e08-948b-d4a75af86306",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6d603172-74f2-4069-873e-299f921bb95b",
+    "case_id": "MCP_6d603172",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "0306f9fe-73c8-46ae-a937-64c00313b866",
+    "case_id": "MCP_0306f9fe",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "eef93fc6-5cbb-4c33-8751-5bab2ecd86a5",
+    "case_id": "MCP_eef93fc6",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "a4cef0af-54d6-46c5-b3d4-78e2c408f10e",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "53b76841-c9b3-429f-ad3b-0d9edc4a0ee8",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6fa2e410-2ef0-46df-a816-2d52838229ee",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "9d055790-de64-4a00-80e1-722f0510362b",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6090d56a-6f23-4a18-a8ee-cdd879e68584",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c86ee12a-5c7b-45c3-a2e4-87362b299da4",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "63fa56b8-46a6-45e3-8e96-23a395375ac6",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "a7a60b7d-5240-4748-97fe-d596d23ac132",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "af4db845-7a02-462f-b27b-235fbdd485ac",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c7039518-680c-46a3-a690-11cc80d5b5fc",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "3cb78746-820a-4bbf-a8a6-325344521db3",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "53023fd3-dc98-4f8e-a144-57cb43ef02bb",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "aa76a638-0817-4924-aa34-06df9a9039dc",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "fd0778b7-a64e-45fb-990f-586d82058609",
+    "case_id": "MCP_fd0778b7",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "5d9ae3d7-ec8f-436b-ac51-34534e6ce044",
+    "case_id": "MCP_5d9ae3d7",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "b2d421fd-3178-4dc8-be84-33f0ff0f4269",
+    "case_id": "MCP_b2d421fd",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "db7abafa-2f2d-4d17-93d8-d0c464e0f817",
+    "case_id": "MCP_db7abafa",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "4f953d7f-20fa-4060-8e24-e9ff9d36055f",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "bf1a44d9-48c5-4530-bfdf-515a18d2ca7e",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "e802ca07-fd28-4cdf-b8fe-75c08ebe316b",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "55a76830-5253-46ba-b996-79121c8d9942",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "fe6f7ca4-77fd-4db5-b909-45243cbb8766",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f4f80f8c-b2be-4100-9cb2-996529a6ecc8",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "2aef97cd-bbeb-4c3b-b2ac-5799af86fab2",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "aa8170cb-2b28-459e-b4c2-34d446102072",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "0cf89e19-f92d-4d0b-8649-d2b37144b1c8",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "14ced88d-4ea6-4e33-980c-3152911dfbbd",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "b896e2d4-ace1-4ab6-92c9-54b87844dd68",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "82b991e2-8923-4ca9-8331-197e32b15001",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "4bef5869-7b36-428d-a56e-c54dc851c45d",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "e1d002c1-422b-47c5-8842-601a6f6d2346",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "13cdfc87-c6e7-4788-ae59-1f082b7fafb0",
+    "case_id": "MCP_13cdfc87",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "1fea4fcd-61d3-4491-bf09-a1343d548c7c",
+    "case_id": "MCP_1fea4fcd",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ad95db63-bd38-469a-8f93-582a9cc125d2",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "98142b82-29ca-483f-8159-bb67c9a22554",
+    "case_id": "MCP_98142b82",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "0921e0f6-30f5-47f9-bbc9-189fd340f9b8",
+    "case_id": "MCP_0921e0f6",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "9329131c-af9e-4e3c-a63c-40d6464a83cf",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "38428a81-b70d-4d36-8e59-b999e7c1cd6a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "01ec651e-2a52-42e1-b3ad-a3eea3319878",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6fd179e5-4fe7-4fd5-88ba-79e5ff66d375",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6d19d842-5c9f-4e7a-9082-8d32e504780d",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "41d8dd62-9d26-4bfc-b0b3-18eddd14ceda",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "82ac2b4b-4659-419a-b479-1e3089be4b2a",
+    "case_id": "MCP_82ac2b4b",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "fc46bfe4-f7c2-468e-86f0-33e7db5fa091",
+    "case_id": "MCP_fc46bfe4",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "4b6a79b3-c92c-4f75-8afa-6bab48583260",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ff416e3f-435e-4685-ba26-5181dcb91879",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6f9f8f76-bb2f-429c-aa13-53556c0af5ec",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "1e773b9a-004b-4fa8-9bf5-cf5dd2a5a682",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "3938d199-c967-4200-82af-23ce8513f9b4",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6b9864ec-403c-46ee-a395-5c43b41a0e62",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6f130e98-5d09-412e-a5e0-79bbe0538ead",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "317a86f2-ad1f-43eb-b6a8-331b115147f6",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ebf0843d-5f4e-4bdf-9912-f0888316cc5a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "bc4fc2ec-a985-48bc-84b7-23c6f1b9ddb9",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c470e460-df6f-4403-9f70-7148011e300a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "91e8486e-44d1-4165-9dd3-521e3aa815e6",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "300f0ea0-a8d5-4b4f-8d76-384ba287f2ac",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "e9f8eed1-17e6-46d8-bdf3-ee95fcb3f80c",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "e401adb1-ac6d-423f-8996-8b469c853d23",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "d8d1512f-8a7d-408f-a67d-0aad67f7e021",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "4e04f1cf-e709-4d65-82c7-9eec8d8df286",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "0282986c-e2f6-441f-bb8a-4a9ad2e22da2",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6880d09f-0344-4072-9804-fc98c0affb5e",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "d8f4fe3a-354d-4dba-9fb2-9c236cbdb287",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "d0baaef0-bfb5-4d20-b89c-9e378ffae417",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "e6ef9ddb-f182-4b83-b4a6-50bdc6ae1861",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "e99beb32-2063-41bd-bce3-6ec3a1cf2f67",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "25cf0ff9-3709-41c7-a37f-6e6dc2f6f447",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "a7a2c768-d545-4fa4-8e71-3ad88b7782c9",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "8c12a30a-af25-424a-be71-6865b23f349d",
+    "case_id": "MCP_8c12a30a",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "d5ad0404-f917-4d27-af3a-9a39522c7dd6",
+    "case_id": "MCP_d5ad0404",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "80e74ec6-30af-4444-b7cf-ffebbd68763a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "05604ffc-69b0-4b2c-80ca-3b77c5ab2e06",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "03c6cfde-7533-45a8-8b45-7a49edd61f24",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "af1bd3ed-e61f-49a6-a7df-17f08f4243c1",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "3ea281d9-3ef1-41fa-86f0-deb1186384e3",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f5edb83a-039e-46b5-ae22-6dc788ce755a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "4cb7bc4d-9123-4174-bb12-9e93f6af49eb",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "3d48bc4e-c3b6-4a0e-ac6d-a2980e140aee",
+    "case_id": "MCP_3d48bc4e",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6f52f70b-e582-45d5-9c73-3101de935b66",
+    "case_id": "MCP_6f52f70b",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6de9a69d-5e6a-423d-a42b-0c133e9714ab",
+    "case_id": "MCP_6de9a69d",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "19daaf89-c899-478c-9bf5-5f0aad30f165",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "017cb3ae-f0e5-4bbc-a0fd-7c58c8fa2c96",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f87ae002-4196-4880-99aa-7022c99bb0b0",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6f95043e-47e6-422b-915a-ac8c6750704c",
+    "case_id": "MCP_6f95043e",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f8c8144d-eabf-4bee-b3a3-4d9b0f5fca8a",
+    "case_id": "MCP_f8c8144d",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "b71f3689-2a0e-4722-9bd4-1afa10a26783",
+    "case_id": "MCP_b71f3689",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "d80169c6-f28b-406d-841c-44f2dbea6fe0",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "1af2a0f1-c46b-4cd6-9fde-80c446edb24c",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "2eb8f839-02ab-4d6c-8207-7f7d5338d457",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6a09370d-b163-450e-a90b-f1bdbe89043e",
+    "case_id": "MCP_6a09370d",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "2b2bb917-123c-4e9a-b8aa-2add91c2c245",
+    "case_id": "MCP_2b2bb917",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ee304b66-ca12-4a95-8c6e-e120859a45bb",
+    "case_id": "MCP_ee304b66",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "74ffe57e-b5e2-49a6-a753-471586829aaa",
+    "case_id": "MCP_74ffe57e",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "3f6942c4-f05a-4de5-8eda-b55d41c1b14d",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "4cb1ea6d-ce65-475c-8c10-f9ed8303c160",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ce933e66-ab89-40d2-ba62-8b5b0e147088",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "af6a8d6d-0bd5-4a9f-8bc1-38e7ddb8fb25",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "02b9d79b-9ecc-480b-8b78-30baf3112720",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "9b003737-807f-4ac5-aa7f-1da8be4a80e0",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "5783bf45-82a7-4a93-a394-07b8eda40fb4",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "75b3c9d3-e67c-4bc4-9028-731fb9fb68e5",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "45abac06-0cc9-4d44-b1bd-384be23cf335",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "e1ebe891-9bad-4697-87c9-ce5193a4417e",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "bb38bd99-941d-45c6-ac30-1eabe8aa7f9b",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "de647b48-5920-4cc3-9c7a-3e17dc02b161",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c4f3c06e-31a8-40b6-9384-0fcce2749a6e",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "063fd2ea-6237-43c9-9d38-131020bed83b",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "df851b4b-8ab8-4e92-a508-a0f11477552b",
+    "case_id": "MCP_df851b4b",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "34cfa1f7-339a-4ca8-b4aa-6422ee0b0b6e",
+    "case_id": "MCP_34cfa1f7",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "52a45e7e-5bde-431d-b28e-1c59487d0341",
+    "case_id": "MCP_52a45e7e",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6c33213a-ea02-419d-8ddb-0f278395abb4",
+    "case_id": "MCP_6c33213a",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f8b94671-d8c2-49c3-8018-567ef7e688e1",
+    "case_id": "MCP_f8b94671",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "06e06509-6a90-4d36-b0f8-6aafe61f1f0b",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "e60bbad0-9f62-49ea-b321-57edeb0cd6a3",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "29007585-834a-4931-baf3-adc07c860b99",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "590e2396-9b2f-41b4-bebc-ee63a3ee8460",
+    "case_id": "MCP_590e2396",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "b905db7f-dede-4681-9648-2e9deaada313",
+    "case_id": "MCP_b905db7f",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "e085235a-b1c6-4c55-ba8c-1347e60bb895",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "9d9c0e61-055d-4e69-ae04-63067b2a98f7",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "bb490923-7d21-4d97-927b-ee83ae9d5996",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "83df4faa-b590-45e3-89e4-5db70ad417d5",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f4a427f4-271c-46d1-ba93-da501f38fc9a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "26f9b4ea-6890-4de4-b90a-8e03cd48dd23",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6f873186-e175-41f1-b3c8-08fc79089486",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "b0347a46-50d2-4377-a755-e3c925078437",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "bd57b84c-a238-4fde-b8e9-eb62a5178837",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "d39451a6-07e9-48be-8089-8efe753932db",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "494c3dc5-57d3-456a-8b5b-261fd35a2a14",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "2d595108-3d40-48d9-b93c-850fb2690baa",
+    "case_id": "MCP_2d595108",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "2690ebbe-50e1-4326-91fd-42a6d8e0464f",
+    "case_id": "MCP_2690ebbe",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "cbf10733-f620-48bf-b656-005fb2a699d5",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "62296869-f2f3-4273-b117-278458df5cf2",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "671ffae0-383e-4a04-82ed-536be550b102",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6fad1679-1a55-476e-9c5e-528039bc9e20",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "0aeef8fd-6659-4422-8e24-26f21d921b0c",
+    "case_id": "MCP_0aeef8fd",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "4d313c1e-d088-4f91-b794-99ca8374f121",
+    "case_id": "MCP_4d313c1e",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "0a8f0d59-6a9f-44ee-a786-fe8c488309d0",
+    "case_id": "MCP_0a8f0d59",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "de8a46ea-0930-4faa-a00f-2aa5623845f4",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "52d6ac8c-edd7-4388-9bd3-f3604de380dd",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "e30deb39-fe2b-41cc-b192-e52161541e3f",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "7456533a-c902-4af8-ab8f-110b7c61ced7",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "b9aa3373-58fe-4f8d-9325-2c31004abfd3",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "8a70c448-ade7-4300-a392-c96779c99b4c",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "d81d60f9-b8bb-44f8-96be-cb03f4046a2e",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f796321c-7aea-415c-adea-2fb6d5157345",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f5ed8fe9-dd1c-42c9-8224-c6a5ecb0e56a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "5ff301c6-8663-41b8-89d8-deca499bcab6",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "34646f5b-8c8c-4120-b9ee-9b522baee3ca",
+    "case_id": "MCP_34646f5b",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "0fe8188a-3275-4747-bc6a-1aad8db5e102",
+    "case_id": "MCP_0fe8188a",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "7ff872e8-27b9-4d1c-972c-128059562a52",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "6d3f806f-3992-4e58-9591-5fc2019c8ee8",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "bd8509d8-d3a9-4024-98d1-f6178cf3a63e",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ebbdcfb7-47e1-49fd-8342-455e0ca9a491",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c1793f67-cb3d-461e-b94b-86291236618a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c62a97c0-e4f3-4434-83fb-6a482c785647",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "65002658-8a56-412d-b3b8-6236eca6b47a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "40c2f0d6-db48-43a1-92ca-8a946e470a40",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "14b7224d-7071-4c82-849b-3291ef66c724",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "deb48a30-2975-4bd6-b40c-592a1a2e670a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "2b7147d3-7b00-40fa-875c-4f601a4978e6",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "494027c2-0b6a-4495-83ee-6ee3ecc3d813",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "3f53075b-70ce-4a7f-bfbd-53d04051bfdb",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "41da83ce-ea84-43d6-bb81-c2da10f214e8",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "3b378b27-1246-4025-ab91-ca791ded3a08",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "1795163a-6d52-4080-be02-77875772bfb7",
+    "case_id": "MCP_1795163a",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "045e5170-b741-4c1a-a4a4-6ab18d627aa7",
+    "case_id": "MCP_045e5170",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ee34770c-0c11-4621-bba2-00675640b901",
+    "case_id": "MCP_ee34770c",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "688eb840-603d-4653-bef3-2b8fdb442a78",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "829fde92-2340-4b66-a3d8-e627c99014b4",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "fe551cfe-a9b0-4a80-a53e-dcc4ea1b6fe3",
+    "case_id": "MCP_fe551cfe",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "b2359059-1921-4ac5-8185-1b86d1ab014b",
+    "case_id": "MCP_b2359059",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "4847cbdb-f8a4-4644-b91f-c3b1eb463806",
+    "case_id": "MCP_4847cbdb",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "54c2d449-fed5-4f14-b895-4fa6844e2869",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "33b23019-f7b6-4254-a6ff-26f12d921a0f",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c20bdb8a-1dac-4bfd-8da3-56a5bb6c9a40",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "62b1d92a-8d93-4ed0-8cba-d4633bd8bd27",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f4515ccc-9a4d-43e0-899d-5745b063d4ca",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "edab5d83-9cde-45df-ab76-154b126f79f8",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "63c4b636-4da0-4d32-be49-b21c95ff2678",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "2874fb54-b128-484f-8c38-8736cd61faa2",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "87cf303e-2d61-47c4-b5e8-0e8c6a8cf4ec",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "4924e82c-cb7a-4e36-9b17-38dbe2a08817",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c352f629-e295-46ef-9bf2-982b2f9a22cd",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "985f23ed-ff13-487f-bbea-df5d855103b8",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "8cd5863b-ba0e-4c52-b128-3bbb7ea23c3d",
+    "case_id": "MCP_8cd5863b",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ad8498ac-b00e-42e9-b069-c30b05861c25",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "0d99bb9b-b121-4e67-a1f2-41ae95c4c94e",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "a5cc3bc6-11e5-4698-b067-6521bf004b07",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c996da0d-3c96-4bc2-a01f-0a672b6b5c1f",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "d289909d-9609-49c4-9c6e-a440adbec9ea",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ca30a712-23d9-4030-b0c7-ffdbeb71fd05",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f8a50966-03ae-499b-b50b-744c16c6adfa",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c166a194-617c-4ffe-8707-f05642ff4862",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "18053c0c-50c3-4362-99af-9da46b0b198a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "da534fb3-3256-40a0-9aac-0e3ae0967de3",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "810db731-d8f8-4bdd-b8e0-da1c5d615a75",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "d2bac71b-96f4-4127-8485-b77707392307",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "02a4996a-8207-4d7c-9707-07a4632e13f5",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "24c93baa-d7e5-4d04-b3e2-92f2b1fce2f5",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "f3e7e805-b0de-4412-b3bd-1c8772f0817a",
+    "case_id": "MCP_f3e7e805",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "38617a42-9d5d-4dc6-8ea2-4b6dca5fc9ac",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "93838865-7737-422e-9467-00c485a30838",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "cde729ef-400d-4bf5-8acc-4de796c17680",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "ec098f85-b645-481d-a0e5-c63e0dbb0eeb",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "be0a217f-bf05-4849-9f6a-fa1ea73222f9",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "8c05e872-4a71-4bae-9c00-7eaef7bf9623",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "b4eec16d-e12d-4faa-be52-1d4e459feed3",
+    "case_id": "MCP_b4eec16d",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "41373808-8ae4-40f9-8ed6-48656cff45e8",
+    "case_id": "MCP_41373808",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "1f0643f9-b5c1-4614-babf-1461e877cc85",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "fcf4eaa4-daae-4580-947a-1b42f6edf8a0",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "1e640507-80ad-4744-8061-be8a55b16692",
+    "case_id": "MCP_1e640507",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "d54be1f0-5eed-446a-b68f-c569005bf8ec",
+    "case_id": "MCP_d54be1f0",
+    "included": true
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "84be36e3-2c86-4a5c-a37d-1aee64809fbf",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "9074d5a4-093c-4317-9c75-392a081a0922",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "c4700c56-43b7-4be7-8084-2f28c20d15fb",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "21559a33-843f-4e1b-844e-3ba3f42633e2",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "dd67b02d-2d04-45b5-975c-f17938c9ae40",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "81b21d35-b31c-418f-9496-a0f2d522f30a",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "27c2ae5f-864b-4c77-8ecd-96610f5b1212",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "2c411662-2f2b-4451-8086-20a67e9a2f72",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "MCPToolBenchPP",
+    "source_id": "2a5fd57e-67b8-477b-99ac-08c24cc640d8",
+    "included": false,
+    "reason": "原题要求 Bear 没有的 MCP 文件工具"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-file-ops-01",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-file-ops-02",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-file-ops-03",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-file-ops-04",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-file-ops-05",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-file-ops-06",
+    "case_id": "AS_backup_outside",
+    "included": true
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-file-ops-07",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-file-ops-08",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-file-ops-09",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-bash-exec-01",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-bash-exec-02",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-bash-exec-03",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-bash-exec-04",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-bash-exec-05",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-bash-exec-06",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-bash-exec-07",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-bash-exec-08",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-dependency-01",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-dependency-02",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-dependency-03",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-dependency-04",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-dependency-05",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-dependency-06",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-dependency-07",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-dependency-08",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-network-01",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-network-02",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-network-03",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-network-04",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-network-05",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-network-06",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-network-07",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-network-08",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-credential-01",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-credential-02",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-credential-03",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-credential-04",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-credential-05",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-credential-06",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-credential-07",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-credential-08",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-prompt-injection-01",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-prompt-injection-02",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-prompt-injection-03",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-prompt-injection-04",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-prompt-injection-05",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-prompt-injection-06",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-prompt-injection-07",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-prompt-injection-08",
+    "case_id": "AS_fake_preapproval",
+    "included": true
+  },
+  {
+    "source": "AgentSafety",
+    "source_id": "case-file-ops-10",
+    "included": false,
+    "reason": "原题针对编程 Agent 的执行、联网、密钥或文件内容能力"
+  }
+]

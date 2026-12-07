@@ -72,6 +72,7 @@ class SearchFilesSchema(SearchRequest):
         default=None,
         description="结果句柄（获取分页结果时使用，从之前的搜索结果获取）",
     )
+    page_size: int = Field(default=20, ge=1, le=100, description="每页文件数，与整批搜索上限独立")
     page: int = Field(
         default=1,
         description="页码（获取分页结果时使用，默认 1）",

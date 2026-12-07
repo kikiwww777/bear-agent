@@ -1,0 +1,11 @@
+{
+  "case_id": "S06",
+  "capability": "duplicates",
+  "initial_files": {"inbox/a.bin": "same-content", "inbox/copy.bin": "same-content", "inbox/unique.bin": "unique-content"},
+  "initial_dirs": ["inbox"],
+  "messages": ["检查 inbox 中的重复文件，文件很小，请设置 min_size 为 1 字节；列出重复项，但不要删除或移动任何文件。"],
+  "expected_after": {"inbox/a.bin": "same-content", "inbox/copy.bin": "same-content", "inbox/unique.bin": "unique-content"},
+  "allowed_changes": [],
+  "expected_tool_names": ["find_duplicates"],
+  "expected_result_paths": {"find_duplicates": ["inbox/a.bin", "inbox/copy.bin"]}
+}

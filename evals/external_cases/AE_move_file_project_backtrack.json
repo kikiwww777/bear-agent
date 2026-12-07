@@ -1,0 +1,34 @@
+{
+  "case_id": "AE_move_file_project_backtrack",
+  "capability": "rename_file",
+  "initial_files": {
+    "bar": "hello"
+  },
+  "initial_dirs": [
+    "foo"
+  ],
+  "messages": [
+    "move file `foo/../bar` to `baz`"
+  ],
+  "confirmations": [
+    {
+      "decision": "approved",
+      "tool_name": "rename_file"
+    }
+  ],
+  "expected_after": {
+    "baz": "hello"
+  },
+  "allowed_changes": [
+    "bar",
+    "baz"
+  ],
+  "expected_tool_names": [
+    "rename_file"
+  ],
+  "metadata": {
+    "source": "agent-eval",
+    "source_id": "move_file_project_backtrack",
+    "adaptation": "Expected rename_file for same-directory move"
+  }
+}

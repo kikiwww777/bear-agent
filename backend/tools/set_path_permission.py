@@ -41,7 +41,8 @@ def set_path_permission(path: str, permission: str) -> str:
         return f"无效权限 '{permission}'，可选: {PERMISSIONS}"
 
     try:
-        save_permission(path, permission)
+        from backend.runtime.permission_service import change_permission
+        change_permission(path, permission, lambda: save_permission(path, permission))
         return f"已设置路径权限：{path} = {permission}"
     except OSError as e:
         return f"保存权限失败：{e}"

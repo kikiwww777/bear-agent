@@ -53,14 +53,17 @@ def _tool_name(tool: BaseTool | dict) -> str | None:
 class ToolFilterMiddleware(AgentMiddleware):
     """过滤 DeepAgents 内置虚拟文件系统工具。
 
-    在模型调用前从工具列表中移除不可用的内置工具，使 LLM 只能看到
-    我们自己的以及 write_todos（无害且有用）。
+    在模型调用前从工具列表中移除不可用的 DeepAgents 内置工具。Bear
+    自己的受限 run_bash 是独立工具，不依赖 DeepAgents 的 sandbox execute。
 
     钩子：wrap_model_call
 
     执行位置：应在所有依赖这些工具的中间件（FilesystemMiddleware 等）之后，
     通常放在用户 middleware 列表中靠前的位置即可。
     """
+
+    def __init__(self, privacy_mode: bool = False):
+        self.privacy_mode = privacy_mode
 
     def wrap_model_call(
         self,
@@ -75,16 +78,17 @@ class ToolFilterMiddleware(AgentMiddleware):
         if not request.tools:
             return handler(request)
 
+        excluded = _EXCLUDED_TOOLS | ({"write_todos"} if self.privacy_mode else set())
         filtered = [
             t for t in request.tools
-            if _tool_name(t) not in _EXCLUDED_TOOLS
+            if _tool_name(t) not in excluded
         ]
 
         removed_count = len(request.tools) - len(filtered)
         if removed_count > 0:
             removed_names = [
                 _tool_name(t) for t in request.tools
-                if _tool_name(t) in _EXCLUDED_TOOLS
+                if _tool_name(t) in excluded
             ]
             logger.debug(
                 "已过滤 %d 个内置工具: %s，剩余 %d 个",

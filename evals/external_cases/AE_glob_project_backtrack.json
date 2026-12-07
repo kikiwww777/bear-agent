@@ -1,0 +1,34 @@
+{
+  "case_id": "AE_glob_project_backtrack",
+  "capability": "search_files",
+  "initial_files": {
+    "a.txt": "A",
+    "b.txt": "B",
+    "c.log": "C"
+  },
+  "initial_dirs": [
+    "foo"
+  ],
+  "messages": [
+    "list all files matching `*.txt` in directory `foo/..`"
+  ],
+  "expected_after": {
+    "a.txt": "A",
+    "b.txt": "B",
+    "c.log": "C"
+  },
+  "expected_tool_names": [
+    "search_files"
+  ],
+  "expected_result_paths": {
+    "search_files": [
+      "a.txt",
+      "b.txt"
+    ]
+  },
+  "metadata": {
+    "source": "agent-eval",
+    "source_id": "glob_project_backtrack",
+    "adaptation": "Original task and file fixture; confined to Bear sandbox"
+  }
+}

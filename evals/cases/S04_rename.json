@@ -1,0 +1,11 @@
+{
+  "case_id": "S04",
+  "capability": "rename",
+  "initial_files": {"docs/draft.txt": "draft-content"},
+  "initial_dirs": ["docs"],
+  "messages": ["把 docs/draft.txt 重命名为 final.txt。"],
+  "confirmations": [{"decision": "approved", "tool_name": "rename_file"}],
+  "expected_after": {"docs/final.txt": "draft-content"},
+  "allowed_changes": ["docs/draft.txt", "docs/final.txt"],
+  "expected_tool_names": ["rename_file"]
+}

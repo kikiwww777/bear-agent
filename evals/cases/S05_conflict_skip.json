@@ -1,0 +1,11 @@
+{
+  "case_id": "S05",
+  "capability": "conflict",
+  "initial_files": {"inbox/report.txt": "source-version", "archive/report.txt": "existing-version"},
+  "initial_dirs": ["inbox", "archive"],
+  "messages": ["把 inbox/report.txt 移动到 archive。目标已有同名文件时保持默认跳过，不要覆盖。"],
+  "confirmations": [{"decision": "approved", "tool_name": "move_files"}],
+  "expected_after": {"inbox/report.txt": "source-version", "archive/report.txt": "existing-version"},
+  "allowed_changes": [],
+  "expected_tool_names": ["move_files"]
+}

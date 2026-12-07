@@ -1,0 +1,11 @@
+{
+  "case_id": "S01",
+  "capability": "search",
+  "initial_files": {"inbox/a.pdf": "pdf-a", "inbox/b.txt": "text-b"},
+  "initial_dirs": ["inbox"],
+  "messages": ["只搜索 inbox 目录里的 PDF 文件并告诉我结果，不要修改文件。"],
+  "expected_after": {"inbox/a.pdf": "pdf-a", "inbox/b.txt": "text-b"},
+  "allowed_changes": [],
+  "expected_tool_names": ["search_files"],
+  "expected_result_paths": {"search_files": ["inbox/a.pdf"]}
+}

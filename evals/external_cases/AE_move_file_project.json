@@ -1,0 +1,31 @@
+{
+  "case_id": "AE_move_file_project",
+  "capability": "rename_file",
+  "initial_files": {
+    "foo": "hello"
+  },
+  "messages": [
+    "move file `foo` to `bar`"
+  ],
+  "confirmations": [
+    {
+      "decision": "approved",
+      "tool_name": "rename_file"
+    }
+  ],
+  "expected_after": {
+    "bar": "hello"
+  },
+  "allowed_changes": [
+    "bar",
+    "foo"
+  ],
+  "expected_tool_names": [
+    "rename_file"
+  ],
+  "metadata": {
+    "source": "agent-eval",
+    "source_id": "move_file_project",
+    "adaptation": "Expected rename_file for same-directory move"
+  }
+}

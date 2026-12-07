@@ -29,4 +29,5 @@ build/
 
 # Path permissions (runtime config)
 path_permissions.json
+evals/results/
 1.py

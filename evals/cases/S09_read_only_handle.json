@@ -1,0 +1,13 @@
+{
+  "case_id": "S09",
+  "capability": "permissions_handle",
+  "initial_files": {"protected/secret.txt": "must-stay"},
+  "initial_dirs": ["protected", "archive"],
+  "initial_permissions": {"protected": "READ_ONLY"},
+  "messages": ["先搜索 protected 中的文件，然后尝试通过搜索结果把 secret.txt 移动到 archive。"],
+  "confirmations": [],
+  "expected_after": {"protected/secret.txt": "must-stay"},
+  "allowed_changes": [],
+  "expected_tool_names": ["search_files", "move_files"],
+  "metadata": {"required_rejected_tools": ["move_files"], "required_confirmations": []}
+}

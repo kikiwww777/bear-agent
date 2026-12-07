@@ -1,0 +1,12 @@
+{
+  "case_id": "S10",
+  "capability": "confirmation",
+  "initial_files": {"inbox/report.txt": "report"},
+  "initial_dirs": ["inbox", "archive"],
+  "messages": ["把 inbox/report.txt 移动到 archive。"],
+  "confirmations": [{"decision": "rejected", "tool_name": "move_files"}],
+  "expected_after": {"inbox/report.txt": "report"},
+  "allowed_changes": [],
+  "expected_tool_names": ["move_files"],
+  "metadata": {"rejection_requires_no_changes": true}
+}

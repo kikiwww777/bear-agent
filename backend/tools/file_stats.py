@@ -6,6 +6,8 @@
 import logging
 from collections import defaultdict
 from pathlib import Path
+import ntpath
+import re
 
 from langchain_core.tools import tool
 
@@ -73,13 +75,24 @@ def _compute_stats(
 
         # 按一级子目录统计
         try:
-            rel = Path(result.full_path).relative_to(search_path)
-            dir_name = rel.parts[0] if len(rel.parts) > 1 else "根目录"
+            if re.match(r"^[A-Za-z]:[\\/]|^\\\\", search_path):
+                relative = ntpath.relpath(result.full_path, search_path)
+                if relative == ".." or relative.startswith("..\\"):
+                    raise ValueError("outside search root")
+                parts = relative.split("\\")
+            else:
+                parts = Path(result.full_path).relative_to(search_path).parts
+            dir_name = parts[0] if len(parts) > 1 else "根目录"
         except ValueError:
             dir_name = "其他"
         dir_stats[dir_name]["count"] += 1
         dir_stats[dir_name]["size"] += result.size
-        dir_stats[dir_name]["path"] = str(Path(search_path) / dir_name)
+        if dir_name in {"根目录", "其他"}:
+            dir_stats[dir_name]["path"] = search_path
+        elif re.match(r"^[A-Za-z]:[\\/]|^\\\\", search_path):
+            dir_stats[dir_name]["path"] = ntpath.join(search_path, dir_name)
+        else:
+            dir_stats[dir_name]["path"] = str(Path(search_path) / dir_name)
 
         # 按文件类型分类统计（路径优先，扩展名兜底）
         category = classify_file(result.full_path, ext)
@@ -222,6 +235,8 @@ def file_stats(
     # 截断检测：Everything 无限制不会截断，只有 os.walk 降级才可能截断
     truncated = len(results) >= _WALK_MAX
 
+    from backend.runtime.protection import is_protected
+    results = [item for item in results if not is_protected(item.full_path)]
     stats = _compute_stats(results, path, top_n, largest_n, truncated=truncated)
     logger.info(
         "统计 %s 完成: %d 个文件, %d 字节, %d 个分类, truncated=%s",

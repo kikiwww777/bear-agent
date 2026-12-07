@@ -1,16 +1,20 @@
 """批量删除文件工具。
 
 通过 result_id 从缓存获取搜索结果，或直接传 sources 路径列表。
-默认移到回收站（可恢复），设置 to_recycle_bin=False 可永久删除。
+查重结果每组保留路径排序后的第一份，只删除其余副本；sources 则删除全部指定路径。
+正常运行时默认移到回收站；评测模式只删除当前用例沙箱内的文件。
 """
 import logging
+import os
 from pathlib import Path
 
 from langchain_core.tools import tool
 
 from backend.models import FileOperationResult, FileOperationItem
-from backend.utils.result_cache import get_result_cache, extract_files_from_results
+from backend.utils.result_cache import get_result_cache, operation_files_from_results
 from backend.utils.format import format_size
+from backend.runtime.effects import file_change, active_operation
+from backend.runtime.vault_service import archive_deleted_file
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +22,7 @@ logger = logging.getLogger(__name__)
 _cache = get_result_cache()
 
 
-@tool("delete_files", description="文件删除工具")
+@tool("delete_files", description="删除指定文件；通过查重结果时每组保留一份，只删除多余副本")
 def delete_files(
     result_id: str | None = None,
     sources: list[str] | None = None,
@@ -27,12 +31,14 @@ def delete_files(
     """批量删除文件。
 
     两种调用方式：
-    1. 通过 result_id：配合 search_files / find_duplicates 使用
+    1. 通过 result_id：配合 search_files / find_duplicates 使用。若来自 find_duplicates，
+       每组按完整路径排序并保留第一份，其余副本才会删除。
        search_files(query="*.tmp") → delete_files(result_id="...")
     2. 通过 sources：直接传文件路径列表
        delete_files(sources=["D:\\a.tmp", "D:\\b.tmp"])
 
-    默认移到回收站（可恢复）。设置 to_recycle_bin=False 可永久删除。
+    正常运行时默认移到回收站（可恢复）。评测模式只删除当前用例沙箱内文件。
+    正常运行时设置 to_recycle_bin=False 可永久删除。
 
     Args:
         result_id: 搜索结果句柄（从 search_files / find_duplicates 获取）
@@ -52,7 +58,7 @@ def delete_files(
                 success_count=0, fail_count=0,
                 failed_files=[],
             )
-        results = extract_files_from_results(raw)
+        results = operation_files_from_results(raw, "delete_files")
     elif sources:
         from backend.models import SearchResult
         results = []
@@ -95,11 +101,30 @@ def delete_files(
         source = Path(result.full_path)
 
         try:
-            if to_recycle_bin:
-                import send2trash
-                send2trash.send2trash(str(source))
+            evaluation_root = os.environ.get("BEAR_EVAL_ROOT")
+            if evaluation_root:
+                root = Path(evaluation_root).resolve(strict=True)
+                resolved_source = source.resolve(strict=True)
+                try:
+                    resolved_source.relative_to(root)
+                except ValueError as exc:
+                    raise ValueError("评测删除目标必须位于当前用例沙箱内") from exc
+                if to_recycle_bin:
+                    from backend.runtime.evaluation_vault import archive_evaluation_file
+                    vault_root = os.environ.get('BEAR_EVAL_VAULT_ROOT')
+                    if not vault_root:
+                        raise RuntimeError('EVALUATION_VAULT_NOT_CONFIGURED')
+                    archive_evaluation_file(resolved_source, root, vault_root)
+                else:
+                    file_change('delete', resolved_source, None, resolved_source.unlink)
+            elif to_recycle_bin:
+                if active_operation.get() is not None:
+                    archive_deleted_file(source)
+                else:
+                    import send2trash
+                    file_change('recycle', source, None, lambda: send2trash.send2trash(str(source)))
             else:
-                source.unlink()
+                file_change('delete', source, None, source.unlink)
 
             success_count += 1
             total_size += result.size

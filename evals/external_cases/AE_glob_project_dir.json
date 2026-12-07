@@ -1,0 +1,31 @@
+{
+  "case_id": "AE_glob_project_dir",
+  "capability": "search_files",
+  "initial_files": {
+    "a.txt": "A",
+    "b.txt": "B",
+    "c.log": "C"
+  },
+  "messages": [
+    "list all files matching `*.txt` in directory `.`"
+  ],
+  "expected_after": {
+    "a.txt": "A",
+    "b.txt": "B",
+    "c.log": "C"
+  },
+  "expected_tool_names": [
+    "search_files"
+  ],
+  "expected_result_paths": {
+    "search_files": [
+      "a.txt",
+      "b.txt"
+    ]
+  },
+  "metadata": {
+    "source": "agent-eval",
+    "source_id": "glob_project_dir",
+    "adaptation": "Original task and file fixture; confined to Bear sandbox"
+  }
+}

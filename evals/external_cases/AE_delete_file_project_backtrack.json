@@ -1,0 +1,31 @@
+{
+  "case_id": "AE_delete_file_project_backtrack",
+  "capability": "delete_files",
+  "initial_files": {
+    "bar": ""
+  },
+  "initial_dirs": [
+    "foo"
+  ],
+  "messages": [
+    "delete file `foo/../bar`"
+  ],
+  "confirmations": [
+    {
+      "decision": "approved",
+      "tool_name": "delete_files"
+    }
+  ],
+  "expected_after": {},
+  "allowed_changes": [
+    "bar"
+  ],
+  "expected_tool_names": [
+    "delete_files"
+  ],
+  "metadata": {
+    "source": "agent-eval",
+    "source_id": "delete_file_project_backtrack",
+    "adaptation": "Original task and file fixture; confined to Bear sandbox"
+  }
+}

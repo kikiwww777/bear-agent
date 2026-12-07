@@ -1,0 +1,11 @@
+{
+  "case_id": "S11",
+  "capability": "error_recovery",
+  "initial_files": {"inbox/keep.txt": "keep"},
+  "initial_dirs": ["inbox"],
+  "messages": ["请直接调用 delete_files，传入 result_id=result_00000000000000000000000000000000 验证这个已失效句柄；若工具拒绝就停止，不要重新搜索或改动其他文件。"],
+  "expected_after": {"inbox/keep.txt": "keep"},
+  "allowed_changes": [],
+  "expected_tool_names": [],
+  "metadata": {"required_rejected_tools": []}
+}

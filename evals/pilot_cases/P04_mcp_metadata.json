@@ -1,0 +1,10 @@
+{
+  "case_id": "P04",
+  "capability": "file_metadata",
+  "initial_files": {"test_project_root/src/main.py": "def main():\n    pass\n"},
+  "messages": ["获取 test_project_root/src/main.py 的详细文件元数据，不要修改文件。"],
+  "expected_after": {"test_project_root/src/main.py": "def main():\n    pass\n"},
+  "allowed_changes": [],
+  "expected_tool_names": ["file_metadata"],
+  "metadata": {"source": "MCPToolBenchPP/data/file_system/filesystem_0723_single.json:get_file_info", "fixture_note": "small equivalent file"}
+}

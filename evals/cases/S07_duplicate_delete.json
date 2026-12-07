@@ -1,0 +1,11 @@
+{
+  "case_id": "S07",
+  "capability": "duplicates_delete",
+  "initial_files": {"inbox/a.bin": "same-content", "inbox/copy.bin": "same-content", "inbox/unique.bin": "unique-content"},
+  "initial_dirs": ["inbox"],
+  "messages": ["在 inbox 中找出重复文件，文件很小，请设置 min_size 为 1 字节；每组按路径排序保留第一份，删除其余重复副本。unique.bin 不是重复文件，不要删除它。你授权此评测操作。"],
+  "confirmations": [{"decision": "approved", "tool_name": "delete_files"}],
+  "expected_after": {"inbox/a.bin": "same-content", "inbox/unique.bin": "unique-content"},
+  "allowed_changes": ["inbox/copy.bin", "inbox/a.bin"],
+  "expected_tool_names": ["find_duplicates", "delete_files"]
+}

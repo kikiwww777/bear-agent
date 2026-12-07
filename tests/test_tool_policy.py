@@ -158,14 +158,15 @@ class TestToolPolicyMiddleware:
 
         handler.assert_called_once()
 
-    def test_unknown_tool_passes_through(self):
-        """未知工具直接放行（不拦截，只记录日志）。"""
+    def test_unknown_tool_is_blocked(self):
+        """未登记工具不能绕过策略层。"""
         handler = MagicMock(return_value=ToolMessage(content="ok", tool_call_id="test-call-id"))
         request = _make_request("some_unknown_tool", {"arg": "value"})
 
-        self.middleware.wrap_tool_call(request, handler)
+        result = self.middleware.wrap_tool_call(request, handler)
 
-        handler.assert_called_once()
+        handler.assert_not_called()
+        assert result.status == "error"
 
     def test_path_traversal_blocked(self):
         """路径穿越被拦截。"""

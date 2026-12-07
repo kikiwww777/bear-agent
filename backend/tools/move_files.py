@@ -14,6 +14,7 @@ from langchain_core.tools import tool
 from backend.models import FileOperationResult, FileOperationItem
 from backend.utils.result_cache import get_result_cache, extract_files_from_results
 from backend.utils.format import format_size
+from backend.runtime.effects import file_change, reject_unprotected_overwrite, ensure_directory, fingerprint, active_operation
 
 logger = logging.getLogger(__name__)
 
@@ -93,7 +94,7 @@ def move_files(
 
     # 2. 创建目标目录
     target = Path(target_dir)
-    target.mkdir(parents=True, exist_ok=True)
+    ensure_directory(target)
     logger.info("目标目录: %s", target_dir)
 
     # 3. 移动文件
@@ -106,6 +107,7 @@ def move_files(
     for result in results:
         source = Path(result.full_path)
         dest = target / result.name
+        overwrite_expected = None
 
         # 冲突处理
         if dest.exists():
@@ -114,8 +116,13 @@ def move_files(
                 logger.debug("跳过已存在文件: %s", dest)
                 continue
             elif on_conflict == "overwrite":
-                # Windows 上 shutil.move 不允许目标存在，先删除再移动
-                dest.unlink()
+                if source.resolve() == dest.resolve():
+                    raise OSError('SOURCE_EQUALS_TARGET')
+                overwrite_expected = fingerprint(dest, content=True)
+                reject_unprotected_overwrite(dest, overwrite_expected)
+                # The legacy path still needs to remove an existing target before shutil.move.
+                if dest.exists() and active_operation.get() is None:
+                    dest.unlink()
             else:  # "error"
                 fail_count += 1
                 failed_files.append(FileOperationItem(
@@ -129,7 +136,7 @@ def move_files(
                 continue
 
         try:
-            shutil.move(str(source), str(dest))
+            file_change('move', source, dest, lambda: shutil.move(str(source), str(dest)))
             success_count += 1
             total_size += result.size
             logger.debug("移动成功: %s -> %s", source, dest)

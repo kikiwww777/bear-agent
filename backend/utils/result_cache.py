@@ -106,3 +106,14 @@ def extract_files_from_results(results: list) -> list:
     # SearchResult 或其他类型 — 原样返回
     return results
 
+
+def operation_files_from_results(results: list, tool_name: str) -> list:
+    """Return the same files a mutating tool will operate on."""
+    if tool_name == "delete_files" and results and hasattr(results[0], "files"):
+        selected = []
+        for group in results:
+            ordered = sorted(group.files, key=lambda item: item.full_path.casefold())
+            selected.extend(ordered[1:])
+        return selected
+    return extract_files_from_results(results)
+

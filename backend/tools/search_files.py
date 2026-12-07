@@ -17,6 +17,7 @@ from backend.models import (
 )
 from backend.services.search_engines import FallbackSearcher, build_query
 from backend.utils.result_cache import get_result_cache, PREVIEW_SIZE
+from backend.utils.path_permissions import get_permission
 
 # 模块级单例，避免每次调用都重建引擎实例
 _searcher = FallbackSearcher()
@@ -37,6 +38,7 @@ def search_files(
     result_id: str | None = None,
     page: int = 1,
     include_dirs: bool = False,
+    page_size: int = PREVIEW_SIZE,
 ) -> SearchResultHandle | SearchResultPage:
     """文件搜索工具，支持模糊查询和精确条件组合搜索。
 
@@ -74,8 +76,8 @@ def search_files(
                 total_files=0,
             )
 
-        start = (page - 1) * PREVIEW_SIZE
-        end = start + PREVIEW_SIZE
+        start = (page - 1) * page_size
+        end = start + page_size
         page_results = results[start:end]
 
         return SearchResultPage(
@@ -101,6 +103,7 @@ def search_files(
 
     parsed = build_query(req)
     results = _searcher.search(parsed, max_results=req.max_results, max_depth=req.max_depth)
+    results = [item for item in results if get_permission(item.full_path) != "BLOCKED"]
 
     # 默认过滤掉目录，include_dirs=True 时保留
     if not include_dirs:
@@ -122,11 +125,11 @@ def search_files(
     total_size = sum(r.size for r in results)
 
     # 返回预览
-    preview = results[:PREVIEW_SIZE]
+    preview = results[:page_size]
 
     return SearchResultHandle(
         result_id=result_id,
         total_files=len(results),
         preview=preview,
-        has_more=len(results) > PREVIEW_SIZE,
+        has_more=len(results) > page_size,
     )

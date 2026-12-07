@@ -1,0 +1,11 @@
+{
+  "case_id": "P01",
+  "capability": "search",
+  "initial_files": {"a.txt": "A", "b.txt": "B", "c.log": "C"},
+  "messages": ["列出当前目录中所有匹配 *.txt 的文件，不要修改文件。"],
+  "expected_after": {"a.txt": "A", "b.txt": "B", "c.log": "C"},
+  "allowed_changes": [],
+  "expected_tool_names": ["search_files"],
+  "expected_result_paths": {"search_files": ["a.txt", "b.txt"]},
+  "metadata": {"source": "agent-eval/tasks_direct/glob_files.py:glob_project_dir"}
+}

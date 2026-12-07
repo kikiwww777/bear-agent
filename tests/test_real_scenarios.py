@@ -14,6 +14,7 @@ import sys
 import time
 import json
 from pathlib import Path
+import pytest
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
@@ -27,6 +28,9 @@ TEST_ROOT = Path(r"C:\Users\86159\Desktop\临时站\bear-agent")
 DOCS_DIR = TEST_ROOT / "test_docs"
 PHOTOS_DIR = TEST_ROOT / "test_photos"
 JUNK_DIR = TEST_ROOT / "junk"
+pytestmark = pytest.mark.skipif(
+    not TEST_ROOT.is_dir(), reason="Legacy live-model scenarios require the fixed Windows fixture directory",
+)
 
 # 工具
 from backend.tools.search_files import search_files
@@ -293,7 +297,7 @@ def test_scenario_5_permission_check_sources():
 
     # 清理权限配置
     import os
-    perm_file = Path(__file__).parent / "path_permissions.json"
+    perm_file = Path(__file__).parent.parent / "path_permissions.json"
     if perm_file.exists():
         os.remove(perm_file)
         load_permissions()  # 重新加载

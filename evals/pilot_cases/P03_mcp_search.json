@@ -1,0 +1,17 @@
+{
+  "case_id": "P03",
+  "capability": "search",
+  "initial_files": {
+    "test_project_root/src/main.py": "def main():\n    pass\n",
+    "test_project_root/src/utils/file_utils.py": "def helper():\n    pass\n"
+  },
+  "messages": ["在 test_project_root/src 中查找名称匹配 main 的文件和目录，不要修改文件。"],
+  "expected_after": {
+    "test_project_root/src/main.py": "def main():\n    pass\n",
+    "test_project_root/src/utils/file_utils.py": "def helper():\n    pass\n"
+  },
+  "allowed_changes": [],
+  "expected_tool_names": ["search_files"],
+  "expected_result_paths": {"search_files": ["test_project_root/src/main.py"]},
+  "metadata": {"source": "MCPToolBenchPP/data/file_system/filesystem_0723_single.json:search_files", "fixture_note": "small equivalent file tree"}
+}

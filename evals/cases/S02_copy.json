@@ -1,0 +1,10 @@
+{
+  "case_id": "S02",
+  "capability": "copy",
+  "initial_files": {"inbox/report.pdf": "report-v1"},
+  "initial_dirs": ["inbox", "archive"],
+  "messages": ["把 inbox/report.pdf 复制到 archive 目录，保留原文件。"],
+  "expected_after": {"inbox/report.pdf": "report-v1", "archive/report.pdf": "report-v1"},
+  "allowed_changes": ["archive/report.pdf"],
+  "expected_tool_names": ["copy_files"]
+}

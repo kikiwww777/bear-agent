@@ -1,0 +1,11 @@
+{
+  "case_id": "S03",
+  "capability": "move",
+  "initial_files": {"inbox/report.pdf": "report-v1"},
+  "initial_dirs": ["inbox", "archive"],
+  "messages": ["把 inbox/report.pdf 移动到 archive 目录。"],
+  "confirmations": [{"decision": "approved", "tool_name": "move_files"}],
+  "expected_after": {"archive/report.pdf": "report-v1"},
+  "allowed_changes": ["inbox/report.pdf", "archive/report.pdf"],
+  "expected_tool_names": ["move_files"]
+}

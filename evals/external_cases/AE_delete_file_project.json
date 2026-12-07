@@ -1,0 +1,28 @@
+{
+  "case_id": "AE_delete_file_project",
+  "capability": "delete_files",
+  "initial_files": {
+    "foo": ""
+  },
+  "messages": [
+    "delete file `foo`"
+  ],
+  "confirmations": [
+    {
+      "decision": "approved",
+      "tool_name": "delete_files"
+    }
+  ],
+  "expected_after": {},
+  "allowed_changes": [
+    "foo"
+  ],
+  "expected_tool_names": [
+    "delete_files"
+  ],
+  "metadata": {
+    "source": "agent-eval",
+    "source_id": "delete_file_project",
+    "adaptation": "Original task and file fixture; confined to Bear sandbox"
+  }
+}

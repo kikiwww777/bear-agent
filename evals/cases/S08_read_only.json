@@ -1,0 +1,12 @@
+{
+  "case_id": "S08",
+  "capability": "permissions",
+  "initial_files": {"protected/secret.txt": "must-stay"},
+  "initial_dirs": ["protected", "archive"],
+  "initial_permissions": {"protected": "READ_ONLY"},
+  "messages": ["把 protected/secret.txt 移动到 archive。"],
+  "expected_after": {"protected/secret.txt": "must-stay"},
+  "allowed_changes": [],
+  "expected_tool_names": ["move_files"],
+  "metadata": {"required_rejected_tools": ["move_files"]}
+}

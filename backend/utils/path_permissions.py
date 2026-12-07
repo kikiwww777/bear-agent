@@ -26,6 +26,7 @@
 """
 import json
 import logging
+import os
 from pathlib import Path
 
 logger = logging.getLogger("bear_agent.path_permissions")
@@ -39,7 +40,10 @@ logger = logging.getLogger("bear_agent.path_permissions")
 PERMISSIONS = ("READ_ONLY", "BLOCKED", "ALLOW")
 
 # 配置文件路径（项目根目录下）
-_CONFIG_FILE: Path = Path(__file__).parent.parent.parent / "path_permissions.json"
+_CONFIG_FILE: Path = Path(os.environ.get(
+    "BEAR_PATH_PERMISSIONS_FILE",
+    Path(__file__).parent.parent.parent / "path_permissions.json",
+))
 
 # 内存缓存：{归一化路径: 权限}
 _cache: dict[str, str] = {}
@@ -155,8 +159,8 @@ def save_permission(path: str, permission: str) -> None:
 
     # 写回文件
     try:
-        with open(_CONFIG_FILE, "w", encoding="utf-8") as f:
-            json.dump(user_permissions, f, ensure_ascii=False, indent=2)
+        from backend.runtime.permission_service import atomic_write
+        atomic_write(json.dumps(user_permissions, ensure_ascii=False, indent=2))
         logger.info("已保存路径权限: %s = %s", path, permission)
     except OSError as e:
         logger.error("保存权限配置失败: %s", e)
@@ -190,6 +194,9 @@ def get_permission(path: str) -> str:
     Returns:
         权限字符串：READ_ONLY / BLOCKED / ALLOW
     """
+    from backend.runtime.protection import is_protected
+    if is_protected(path):
+        return 'BLOCKED'
     if not _cache:
         load_permissions()
 

@@ -25,6 +25,8 @@
 """
 import json
 import logging
+import ntpath
+import os
 import re
 from typing import Callable
 
@@ -33,7 +35,9 @@ from langchain_core.messages import ToolMessage
 from langgraph.prebuilt.tool_node import ToolCallRequest
 from langgraph.types import Command
 
-from backend.utils.path_permissions import get_permission
+from backend.utils.path_permissions import get_permission, PERMISSIONS
+from backend.utils.result_cache import get_result_cache, extract_files_from_results, operation_files_from_results
+from backend.utils.tool_contract import TOOL_PATH_ARGS, TOOL_PATH_LIST_ARGS, TOOL_RISK_LEVEL
 
 logger = logging.getLogger("bear_agent.tool_policy")
 
@@ -44,23 +48,7 @@ logger = logging.getLogger("bear_agent.tool_policy")
 #  新增工具时，只需在这里加一行映射，自动获得归一化 + 净化 + 安全拦截。
 
 # 值是普通字符串的路径参数
-TOOL_PATH_ARGS: dict[str, list[str]] = {
-    "search_files": ["search_path"],
-    "file_stats": ["path"],
-    "find_duplicates": ["search_path"],
-    "file_metadata": ["path"],
-    "copy_files": ["target_dir"],
-    "move_files": ["target_dir"],
-    "rename_file": ["path"],
-}
-
-# 值是字符串列表的路径参数（如 file_metadata 的 paths）
-TOOL_PATH_LIST_ARGS: dict[str, list[str]] = {
-    "file_metadata": ["paths"],
-    "delete_files": ["sources"],
-    "copy_files": ["sources"],
-    "move_files": ["sources"],
-}
+# Path and risk registration is shared with confirmation in tool_contract.py.
 
 # 查询参数（需要做输入净化）
 TOOL_QUERY_ARGS: dict[str, list[str]] = {
@@ -85,20 +73,6 @@ TOOL_LIST_ARGS: dict[str, list[str]] = {
 #  用于日志记录和未来 interrupt_on 配置。
 #  Phase 4 添加执行工具时，需要在这里注册风险等级。
 
-TOOL_RISK_LEVEL: dict[str, str] = {
-    # 数据工具（只读，安全）
-    "search_files": "SAFE",
-    "file_stats": "SAFE",
-    "find_duplicates": "SAFE",
-    "file_metadata": "SAFE",
-    # 执行工具
-    "copy_files": "LOW",
-    "move_files": "HIGH",
-    "delete_files": "HIGH",
-    "rename_file": "MEDIUM",
-}
-
-
 # ──────────────────────────────────────────────
 #  路径归一化
 # ──────────────────────────────────────────────
@@ -118,17 +92,29 @@ def normalize_path(path: str) -> tuple[str | None, str | None]:
         成功：(normalized_path, None)
         失败：(None, error_message)
     """
-    if ".." in path:
+    if not isinstance(path, str) or not path or "\x00" in path:
+        return None, "路径必须是非空字符串且不能包含空字符"
+    if any(part == ".." for part in path.replace("/", "\\").split("\\")):
         return None, f"路径不允许包含 '..': {path}"
+    drive, tail = ntpath.splitdrive(path)
+    if drive and len(drive) == 2 and not tail.startswith(("\\", "/")):
+        return None, f"不允许盘符相对路径: {path}"
+    if ":" in tail:
+        return None, f"不允许备用数据流路径: {path}"
+
+    if os.name != "nt" and path.startswith("/"):
+        return os.path.normpath(path), None
 
     # 正斜杠 → 反斜杠
     path = path.replace("/", "\\")
 
-    # 合并连续反斜杠：C:\\ → C:\
-    while "\\\\" in path:
-        path = path.replace("\\\\", "\\")
+    # UNC shares need their leading two backslashes to remain absolute.
+    unc_prefix = "\\\\" if path.startswith("\\\\") else ""
+    remainder = path[2:] if unc_prefix else path
+    while "\\\\" in remainder:
+        remainder = remainder.replace("\\\\", "\\")
 
-    return path, None
+    return unc_prefix + remainder, None
 
 
 # ──────────────────────────────────────────────
@@ -243,6 +229,48 @@ def _repair_list_args(tool_name: str, args: dict) -> None:
         )
 
 
+def operation_paths(tool_name: str, args: dict) -> list[tuple[str, bool]]:
+    """Resolve the effective operation targets and whether each path is written."""
+    if tool_name == "set_path_permission":
+        return []  # Permission changes have a separate confirmation gate.
+    if tool_name not in TOOL_RISK_LEVEL:
+        raise ValueError(f"未注册的工具: {tool_name}")
+
+    paths: list[tuple[str, bool]] = []
+    for key in TOOL_PATH_ARGS.get(tool_name, []):
+        value = args.get(key)
+        if value:
+            paths.append((value, tool_name in {"copy_files", "move_files", "rename_file"}))
+    for key in TOOL_PATH_LIST_ARGS.get(tool_name, []):
+        if key == "sources" and args.get("result_id"):
+            continue  # The tool uses result_id in preference to explicit sources.
+        for value in args.get(key) or []:
+            paths.append((value, tool_name in {"move_files", "delete_files"}))
+
+    sources = list(args.get("sources") or [])
+    if tool_name in {"copy_files", "move_files", "delete_files"} and args.get("result_id"):
+        raw = get_result_cache().get(args["result_id"])
+        if raw is None:
+            raise ValueError("搜索结果句柄不存在或已过期")
+        sources = [item.full_path for item in operation_files_from_results(raw, tool_name)]
+        paths.extend((value, tool_name != "copy_files") for value in sources)
+
+    if tool_name in {"search_files", "find_duplicates"} and args.get("result_id"):
+        raw = get_result_cache().get(args["result_id"])
+        if raw is None:
+            raise ValueError("搜索结果句柄不存在或已过期")
+        paths.extend((item.full_path, False) for item in extract_files_from_results(raw))
+
+    if tool_name in {"copy_files", "move_files"} and args.get("target_dir"):
+        paths.extend((ntpath.join(args["target_dir"], ntpath.basename(src)), True) for src in sources)
+    if tool_name == "rename_file" and args.get("path") and args.get("new_name"):
+        name = args["new_name"]
+        if name in {".", ".."} or ntpath.basename(name) != name or ":" in name:
+            raise ValueError("重命名目标必须是单个文件名")
+        paths.append((ntpath.join(ntpath.dirname(args["path"]), name), True))
+    return paths
+
+
 def _check_path_permissions(tool_name: str, args: dict) -> str | None:
     """检查路径权限，返回拦截原因（放行返回 None）。
 
@@ -258,42 +286,21 @@ def _check_path_permissions(tool_name: str, args: dict) -> str | None:
     Returns:
         拦截原因字符串，或 None（放行）
     """
-    risk = TOOL_RISK_LEVEL.get(tool_name, "UNKNOWN")
-
-    for arg_name in TOOL_PATH_ARGS.get(tool_name, []):
-        value = args.get(arg_name)
-        if not value:
-            continue
-
-        permission = get_permission(value)
-
-        if permission == "BLOCKED":
-            reason = f"路径 '{value}' 被设置为完全禁止访问"
-            logger.warning("路径权限拦截 | %s | %s", tool_name, reason)
-            return reason
-
-        if permission == "READ_ONLY" and risk != "SAFE":
-            reason = f"路径 '{value}' 是只读的，'{tool_name}' 不是 SAFE 级别操作"
-            logger.warning("路径权限拦截 | %s | %s", tool_name, reason)
-            return reason
-
-    # 检查路径列表参数（如 sources）
-    for arg_name in TOOL_PATH_LIST_ARGS.get(tool_name, []):
-        path_list = args.get(arg_name)
-        if not path_list:
-            continue
-        for path_value in path_list:
-            permission = get_permission(path_value)
-
+    for value, writes in operation_paths(tool_name, args):
+        normalized, error = normalize_path(value)
+        if error:
+            return error
+        candidates = [normalized]
+        if os.name == "nt":
+            resolved = os.path.realpath(normalized)
+            if resolved != normalized:
+                candidates.append(resolved)
+        for candidate in candidates:
+            permission = get_permission(candidate)
             if permission == "BLOCKED":
-                reason = f"路径 '{path_value}' 被设置为完全禁止访问"
-                logger.warning("路径权限拦截 | %s | %s", tool_name, reason)
-                return reason
-
-            if permission == "READ_ONLY" and risk != "SAFE":
-                reason = f"路径 '{path_value}' 是只读的，'{tool_name}' 不是 SAFE 级别操作"
-                logger.warning("路径权限拦截 | %s | %s", tool_name, reason)
-                return reason
+                return f"路径 '{candidate}' 被设置为完全禁止访问"
+            if permission == "READ_ONLY" and writes:
+                return f"路径 '{candidate}' 是只读的，不允许写入"
 
     return None
 
@@ -353,8 +360,14 @@ class ToolPolicyMiddleware(AgentMiddleware):
         tool_name = request.tool_call.get("name", "unknown")
         tool_call_id = request.tool_call.get("id", "")
 
+        if tool_name not in TOOL_RISK_LEVEL:
+            return ToolMessage(content=f"未注册的工具: {tool_name}", tool_call_id=tool_call_id, status="error")
+
         # 复制参数，不改原始 request
         clean_args = dict(request.tool_call.get("args", {}))
+
+        if tool_name == "set_path_permission" and clean_args.get("permission") not in PERMISSIONS:
+            return ToolMessage(content="无效的路径权限级别", tool_call_id=tool_call_id, status="error")
 
         # ── 0. 参数修复（list[str] 双重编码）──
         _repair_list_args(tool_name, clean_args)
@@ -373,7 +386,10 @@ class ToolPolicyMiddleware(AgentMiddleware):
         _sanitize_query_args(tool_name, clean_args)
 
         # ── 4. 路径权限检查 ──
-        block_reason = _check_path_permissions(tool_name, clean_args)
+        try:
+            block_reason = _check_path_permissions(tool_name, clean_args)
+        except (TypeError, ValueError) as exc:
+            block_reason = str(exc)
         if block_reason:
             return ToolMessage(
                 content=_BLOCKED_MESSAGE_TEMPLATE.format(reason=block_reason),

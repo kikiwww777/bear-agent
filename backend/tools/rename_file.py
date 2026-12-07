@@ -8,6 +8,7 @@ from pathlib import Path
 from langchain_core.tools import tool
 
 from backend.models import RenameResult
+from backend.runtime.effects import file_change
 
 logger = logging.getLogger(__name__)
 
@@ -67,7 +68,7 @@ def rename_file(
 
     # 执行重命名
     try:
-        source.rename(target)
+        file_change('rename', source, target, lambda: source.rename(target))
         logger.info("重命名成功: %s -> %s", source, target)
         return RenameResult(
             old_path=str(source),

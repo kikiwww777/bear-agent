@@ -41,10 +41,10 @@ class TestAssessRisk:
         risk, factors = assess_risk("rename_file", {"path": "D:\\a.txt", "new_name": "b.txt"})
         assert risk >= RISK_MEDIUM
 
-    def test_unknown_tool_defaults_safe(self):
-        """未知工具默认 SAFE（只读操作不拦截）。"""
+    def test_unknown_tool_defaults_critical(self):
+        """未登记工具不能默认被当作安全操作。"""
         risk, factors = assess_risk("unknown_tool", {})
-        assert risk == RISK_SAFE
+        assert risk == RISK_CRITICAL
 
     def test_permanent_delete_boosts_risk(self):
         """永久删除风险提升。"""

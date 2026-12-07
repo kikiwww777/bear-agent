@@ -1,0 +1,2 @@
+# Install OpenJudge in the scoring environment, separately from Bear runtime.
+py-openjudge==0.2.5
